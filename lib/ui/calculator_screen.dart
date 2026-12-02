@@ -18,25 +18,25 @@ class CalculatorScreen extends StatelessWidget {
     );
 
     return Scaffold(
-  backgroundColor: const Color(0xFF1C1C1E),
-  body: SafeArea(
-    child: Column(
-      children: [
-
-        // 1. ヘッダー: 設定アイコン
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 8, vertical: 4),
-          child: Row(
+      backgroundColor: const Color(0xFF1C1C1E),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // 1. ヘッダー: 設定アイコン
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 8,
+                vertical: 4,
+              ),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // 例: 現在の言語設定を参照して表示を分ける場合
-Text(
-  Localizations.localeOf(context).languageCode == 'ja'
-      ? '実務電卓'
-      : 'Business Calc',
-  style: const TextStyle(color: Colors.white54, fontSize: 14),
-),
+                  Text(
+                    Localizations.localeOf(context).languageCode == 'ja'
+                        ? '実務電卓'
+                        : 'Business Calc',
+                    style: const TextStyle(color: Colors.white54, fontSize: 14),
+                  ),
                   IconButton(
                     icon: const Icon(Icons.settings, color: Colors.white70),
                     onPressed: () => SettingsDialog.show(context),
@@ -45,7 +45,10 @@ Text(
               ),
             ),
 
-            // 2. ディスプレイ部（余剰スペースをゆったり確保）
+            // ★ 2. バナー広告（上部に移動・課金完了時は非表示）
+            AdBannerWrapper(isAdRemoved: isAdRemoved),
+
+            // 3. ディスプレイ部（余剰スペースをゆったり確保）
             const Expanded(
               child: Align(
                 alignment: Alignment.bottomRight,
@@ -55,11 +58,8 @@ Text(
 
             const SizedBox(height: 8),
 
-            // 3. キーパッド部（正方形キーで画面下部に収まる）
+            // 4. キーパッド部（正方形キーで画面下部に収まる）
             const CalculatorKeypad(),
-
-            // 4. バナー広告（課金完了時は非表示）
-            AdBannerWrapper(isAdRemoved: isAdRemoved),
           ],
         ),
       ),

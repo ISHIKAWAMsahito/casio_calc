@@ -13,9 +13,22 @@ class AdBannerWrapper extends StatefulWidget {
 }
 
 class _AdBannerWrapperState extends State<AdBannerWrapper> {
-  // Replace this ID with the production Android banner unit ID before release.
-  static const _productionAdUnitId = 'ca-app-pub-5267160093414926/4367203490';
-  static const _testAdUnitId = 'ca-app-pub-3940256099942544/6300978111';
+  // 本番バナー広告ユニットID（AdMob管理画面で発行したもの）。
+  static const _prodAndroid = 'ca-app-pub-5267160093414926/4367203490';
+  // TODO: iOSアプリをAdMobに登録し、発行されたバナーユニットIDに置き換える。
+  static const _prodIos = 'ca-app-pub-5267160093414926/XXXXXXXXXX';
+
+  // Google公式のテスト用バナーユニットID。
+  static const _testAndroid = 'ca-app-pub-3940256099942544/6300978111';
+  static const _testIos = 'ca-app-pub-3940256099942544/2934735716';
+
+  /// リリースビルドのみ本番ID、それ以外はテストID。
+  /// dart:io の Platform は使わず、Web等でも例外にならないようにしている。
+  String get _adUnitId {
+    final isAndroid = defaultTargetPlatform == TargetPlatform.android;
+    if (kReleaseMode) return isAndroid ? _prodAndroid : _prodIos;
+    return isAndroid ? _testAndroid : _testIos;
+  }
 
   BannerAd? _bannerAd;
   bool _isLoaded = false;
@@ -46,7 +59,7 @@ class _AdBannerWrapperState extends State<AdBannerWrapper> {
 
     late final BannerAd bannerAd;
     bannerAd = BannerAd(
-      adUnitId: kReleaseMode ? _productionAdUnitId : _testAdUnitId,
+      adUnitId: _adUnitId,
       request: const AdRequest(),
       size: AdSize.banner,
       listener: BannerAdListener(

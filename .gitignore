@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+**/build/
+*-8a5edab282632443.txt
+‰æ‘œ/
